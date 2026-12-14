@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Übung, Zahl</title>
+</head>
+<body>
+  <script>
+    // Eingabe liefert einen Text, daher mit Number() in eine Zahl umwandeln
+    var zahl = Number(prompt("Zahl:"));
+
+    if (isNaN(zahl)) {
+      document.write("Das ist keine gültige Zahl.");
+    } else {
+      var quadrat = zahl * zahl;
+      var hoch5 = Math.pow(zahl, 5);
+
+      document.write("Die Zahl lautet: " + zahl + "<br>");
+      document.write("Das Quadrat von " + zahl + " ist " + quadrat + "<br>");
+      document.write(zahl + " hoch 5 ist " + hoch5);
+    }
+  </script>
+</body>
+</html>
