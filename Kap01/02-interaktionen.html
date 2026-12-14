@@ -17,7 +17,16 @@
   <main class="wrapper">
     <p>
       <script>
-      
+      let wahl = window.confirm("Sind Sie das erste mal Hier?");
+      /* let bedeutet Viariabe anlegen */
+
+      if(wahl === true) {
+        alert("Fick die Henne");
+      } else{
+        alert("Sie haben die Frage mit  Abbrechen beantwortet."); }
+
+        const eingabe = prompt("Eingabe:\nBitte gib etwas ein!", "Hier");
+        document.write("Ihre Eingabe: <br>" + eingabe + "<br> Vielen Dank!");
       </script>
     </p>
   </main>
