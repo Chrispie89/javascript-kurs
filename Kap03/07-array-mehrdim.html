@@ -25,67 +25,94 @@
       </p>
     </section>
     <script>
-    /** 
-     * * 2D-Array: Tabelle / Matrix 
-     * */
-    console.info("\n***** 2D-Array: Tabelle / Matrix *****");
+      /** 
+       * * 2D-Array: Tabelle / Matrix 
+       * */
+      console.info("\n***** 2D-Array: Tabelle / Matrix *****");
 
-    const grid = [
-      [1, 2, 3],
-      [4, 5, 6],
-      [7, 8, 9]
-    ];
+      const grid = [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]
+      ];
+      console.log("grid: ", grid);
 
+      // ! Zugriff auf einzelne Werte 
 
-    
-
-    /**
-     * * Iterieren über 2D: verschachtelte Schleifen
-    */
-    // console.info("\n***** Iterieren über 2D: verschachtelte Schleifen *****");
-
-    const table = [
-      ["Name", "Punkte"],
-      ["Anna", 12],
-      ["Ben", 9],
-    ];
-
-
-    // console.info("\n***** forEach verschachtelt: *****");
+      console.log("Element erste Zeile,zweite Spalte: ", grid[0][1])
+      console.log("Element dritte Zeile,dritte Spalte: ", grid[2][2]);
 
 
 
-    /**
-     * * 3D-Array: Ebenen / Seiten / Frames
-     * 
-     * 3D-Arrays findest Du z.B. bei Levels in Spielen oder Zeitscheiben (Frame-by-frame).
-    */
-    // console.info("\n***** 3D-Array: Ebenen / Seiten / Frames *****");
 
- 
+      /**
+       * * Iterieren über 2D: verschachtelte Schleifen
+      */
+      // console.info("\n***** Iterieren über 2D: verschachtelte Schleifen *****");
 
-    /**
-     * * Praktisch: Array von Objekten (oft besser lesbar)
-     * 
-     * Für echte Daten ist ein Array von Objekten häufig leichter zu verstehen als eine „Matrix“ aus rohen Werten.
-    */
+      const table = [
+        ["Name", "Punkte"],
+        ["Anna", 12],
+        ["Ben", 9],
+      ];
+      console.info("\n *******Doppelte for Schleife *****")
 
-    // console.info("\n***** Praktisch: Array von Objekten (oft besser lesbar) *****");
+      for (let r = 0; r < table.length; r++) {
+        for (let c = 0; c < table[r].length; c++) { console.log(`[${r}][${c}] = `, table[r][c]); }
+      }
 
-    const users = [
-      { id: 1, name: "Anna", skills: ["HTML", "CSS"] },
-      { id: 2, name: "Ben", skills: ["JS", "Node"] },
-      { id: 3, name: "Cynthia", skills: ["PHP", "Python", "JS"] },
-    ];
-  
-    
-    /**
-     * ! Übungen
-     * ? Kap03 (nur die Übungen 2 und 3) und 
-     * ? Übungsaufgaben 1.5 u_for, 1.6 u_tabelle
-     */
-    
-  </script>
+
+      console.info("\n***** forEach verschachtelt: *****");
+
+      table.forEach((row, r) => {
+        row.forEach((cell, c) => console.log(`[${r}][${c}] = `, cell));
+      })
+
+      /**
+       * * 3D-Array: Ebenen / Seiten / Frames
+       * 
+       * 3D-Arrays findest Du z.B. bei Levels in Spielen oder Zeitscheiben (Frame-by-frame).
+      */
+      console.info("\n***** 3D-Array: Ebenen / Seiten / Frames *****");
+
+      const cube = [ // ! erste Dimension
+        [// ! 2. Dimension  
+          // ? Ebene0
+          [// ! 3.Dimension
+"a0","a1"],// Seite0
+          [
+            "a3", "a4" //Seite1
+          ]
+        ], [// ? Ebene1
+["b0", "b1"],//Seite0
+["b3", "b4"]//Seite1
+        ]
+      ];
+      // Zugriff auf einzelne Werte
+
+      console.log("Ebene1, Seite0, ", cube[1][0][1]);
+
+
+      /**
+       * * Praktisch: Array von Objekten (oft besser lesbar)
+       * 
+       * Für echte Daten ist ein Array von Objekten häufig leichter zu verstehen als eine „Matrix“ aus rohen Werten.
+      */
+
+      // console.info("\n***** Praktisch: Array von Objekten (oft besser lesbar) *****");
+
+      const users = [
+        { id: 1, name: "Anna", skills: ["HTML", "CSS"] },
+        { id: 2, name: "Ben", skills: ["JS", "Node"] },
+        { id: 3, name: "Cynthia", skills: ["PHP", "Python", "JS"] },
+      ];
+
+console.log("2.User, 1.Skill: ", users[1].skills[0]);
+const allSkills = users.flatMap (u=>u.skills);
+console.log("Alle Skills(flatMap:)" , allSkills)
+
+
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
