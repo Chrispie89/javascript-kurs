@@ -26,64 +26,111 @@
     </section>
     <script>
     // Array anlegen & auslesen
-    console.info("\n***** Array anlegen & ausgeben *****");
-        
-
+    console.info("\n***** indizierte Array anlegen & ausgeben *****");
+    const colors = ["rot", "grün", "blau"];
+    console.log("colors: ", colors);
+    console.log("Erstes Element (Index 0): ", colors[0]);/*  */
+    console.log("letztes Element (Index length-1): ", colors[colors.length-1]);
+    
     // Achtung bei length
-    // console.info("\n***** Achtung bei length ***** ");
+     console.info("\n***** Achtung bei length ***** ");
+const names = ["Frank", "Peter", "Willi"];
+console.log("names: ", names);
+names[42]= "Dieter";
+console.log ("names: ", names);
 
 
     // Ändern, hinzufügen, entfernen
-    // console.info("\n***** Ändern, hinzufügen, entfernen *****");
+     console.info("\n***** Ändern, hinzufügen, entfernen *****");
     const fruits = ['Apfel', 'Birne'];
+console.log("Start: ", fruits);
+
+// ! Ändern Index auswählen und dann Überschreiben mit neuem Wert
+
+fruits[1] = "Banane";
+console.log("Überschrieben: ", fruits);
+
+/**
+ * Die push() Methode von Array Instanzen fügt die angegebenen Elemente am Ende eines Arrays hinzu und gibt die neue Länge des Arrays zurück. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/push
+ */
+
+var newlength = fruits.push("Kiwi");
+console.log("Ergänzt mit push: ", fruits);
+console.log("neue Länge: ", newlength);
 
 
-    /**
-     * Die push() Methode von Array Instanzen fügt die angegebenen Elemente am Ende eines Arrays hinzu und gibt die neue Länge des Arrays zurück. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/push
-     */
-    
 
+/**
+ * Die pop()-Methode von Array-Instanzen entfernt das letzte Element aus einem Array und gibt dieses Element zurück. Diese Methode ändert die Länge des Arrays. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/pop
+ */
+let deletedItem = fruits.pop();
+console.log("nach shift: ", fruits);
+console.log("gelöschtes Element: ", deletedItem);
 
-    /**
-     * Die pop()-Methode von Array-Instanzen entfernt das letzte Element aus einem Array und gibt dieses Element zurück. Diese Methode ändert die Länge des Arrays. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/pop
-     */
-    
 
     /**
      * Die unshift() Methode von Array Instanzen fügt die angegebenen Elemente am Anfang eines Arrays hinzu und gibt die neue Länge des Arrays zurück. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift
      */
-
+newlength = fruits.unshift("Orange");
+console.log("nach unshift: ", fruits);
+console.log("gelöschtes Element: ", newlength);
     
     /**
      * Die shift() Methode von Array Instanzen entfernt das erste Element aus einem Array und gibt dieses entfernte Element zurück. Diese Methode verändert die Länge des Arrays. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/shift
      */
-
+deletedItem = fruits.shift();
+console.log("nach shift: ", fruits);
+console.log("gelöschtes Element: ", deletedItem);
 
     /**
      * Die splice() Methode von Array Instanzen ändert den Inhalt eines Arrays, indem sie bestehende Elemente entfernt oder ersetzt und/oder neue Elemente in-place hinzufügt. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/splice
      */
+fruits.splice(1,0, "Mango");
+console.log("nach splice: ", fruits);
+fruits.splice(1,1, "Aprikose", "Pfirsich"); 
+console.log("nach splice ändern: ", fruits);
+fruits.splice(0,1); // ! Ab Index 0 soll ein Element gelöscht werden.  
+console.log("nach splice löschen: ", fruits);
 
+// Durchlaufen
+console.info("\n***** Durchlaufen *****");
+const nums = [10, 20, 30, 40];
+console.log("for (Index): ", nums);
+for(let i=0;i < nums.length; i++){
+  console.log("i=", i, "value=", nums[i]);
+}
+console.log("for...of (Wert)");
+for(const n of nums) {
+  console.log("Value: ", n);
+}
 
-    // Durchlaufen
-    // console.info("\n***** Durchlaufen *****");
-    const nums = [10, 20, 30, 40];
+console.log("forEach (Callback): ");
+nums.forEach((n,i)=>{
+  console.log("i: ", i, "value: ", n);
+  
+});
+
 
     
 
     // map / filter / reduce
-    // console.info("\n***** map / filter / reduce *****");
+    console.info("\n***** map / filter / reduce *****");
     const prices = [9.99, 14.5, 3.2, 20];
   
 
     /**
      * Die map()-Methode von Array-Instanzen erstellt ein neues Array, das mit den Ergebnissen einer bereitgestellten Funktion befüllt wird, welche auf jedes Element des aufrufenden Arrays angewendet wird. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/map
      */
-
+const withTax = prices.map( p => Math.round(p * 1.19 *100)/100);
+console.log ("with Tax(map): ", withTax);
     
 
     /**
      * Die filter()-Methode von Array-Instanzen erstellt eine flache Kopie eines Teils eines gegebenen Arrays, das auf die Elemente des gegebenen Arrays gefiltert ist, die den Test bestehen, der von der bereitgestellten Funktion implementiert wurde. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
      */
+const expensive = prices.filter ( p => p >= 10 );
+
+console.log("expensive (filter): ", expensive)
 
     
 
@@ -94,6 +141,10 @@
      * 
      * https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
      */
+
+     const sum = prices.reduce((acc, p) => acc+p, 0);
+     console.log("sum(reduce): ", sum);
+
 
 
   </script>
