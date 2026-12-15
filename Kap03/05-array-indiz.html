@@ -36,7 +36,7 @@
      console.info("\n***** Achtung bei length ***** ");
 const names = ["Frank", "Peter", "Willi"];
 console.log("names: ", names);
-names[42]= "Dieter";
+//names[42]= "Dieter";
 console.log ("names: ", names);
 
 
@@ -145,7 +145,17 @@ console.log("expensive (filter): ", expensive)
      const sum = prices.reduce((acc, p) => acc+p, 0);
      console.log("sum(reduce): ", sum);
 
+console.log("Namen: ", names[2]);
 
+names.push ("Dieter")
+console.log ("Nach push/hinzufügen: ", names);
+
+const removed = names.shift();
+console.log("Nach shift: ", names)
+console.log("Entfernt: ", removed);
+
+const namesUpper = names.map(name => name.toUpperCase());
+console.log("Großbuchstaben: ", namesUpper);
 
   </script>
   </main>
