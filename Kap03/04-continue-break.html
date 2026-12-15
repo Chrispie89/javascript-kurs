@@ -20,6 +20,17 @@
     <h3>continue</h3>
     <p>
       <script>
+        
+let count =0;
+for (let i=0; i<5;i++){if(i===2){continue;/* springe zum nächsten durchlauf */}
+document.write(`i: ${i}; Ausgabe: ${++count}<br>`);
+}
+
+let z =5;
+for (let i=-3; i<4;i++){if(i===0){continue;/* springe zum nächsten durchlauf */}
+let erg = z/i;
+document.write(`${erg}<br>`);
+}
 
 
     </script>
@@ -28,7 +39,14 @@
 
     <p>
       <script>
+let i=0;
+count = 0;
 
+while(i<5){
+  if(i===2) break;/* Abbruch der Durchläufe */
+  document.write(`i:${i}; Ausgabe: #${++count}<br>`);
+  i++;
+}
 
     </script>
     </p>
