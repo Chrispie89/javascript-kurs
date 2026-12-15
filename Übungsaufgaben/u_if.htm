@@ -1,34 +1,37 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
-  <meta charset="utf-8">
-  <title>Übung mit if</title>
+    <meta charset="utf-8">
+    <title>Übung mit if</title>
 </head>
+
 <body>
-  <script>
-    // Erste Zahl abfragen. prompt() liefert Text, Number() macht daraus eine Zahl
-    var zahl1 = Number(prompt("Erste Zahl:"));
+    <script>
+        // Erste Zahl abfragen. prompt() liefert Text, Number() macht daraus eine Zahl
+        var zahl1 = Number(prompt("Erste Zahl:"));
 
-    // Zweite Zahl abfragen und ebenfalls in eine Zahl umwandeln
-    var zahl2 = Number(prompt("Zweite Zahl:"));
+        // Zweite Zahl abfragen und ebenfalls in eine Zahl umwandeln
+        var zahl2 = Number(prompt("Zweite Zahl:"));
 
-    // Prüfen, ob eine der beiden Eingaben keine gültige Zahl ist
-    // isNaN = "is Not a Number", || bedeutet "oder"
-    if (isNaN(zahl1) || isNaN(zahl2)) {
-      document.write("Bitte zwei gültige Zahlen eingeben.");
+        // Prüfen, ob eine der beiden Eingaben keine gültige Zahl ist
+        // isNaN = "is Not a Number", || bedeutet "oder"
+        if (isNaN(zahl1) || isNaN(zahl2)) {
+            document.write("Bitte zwei gültige Zahlen eingeben.");
 
-    // Wenn die erste Zahl größer ist als die zweite
-    } else if (zahl1 > zahl2) {
-      document.write("Die erste Zahl (" + zahl1 + ") ist größer als die zweite Zahl (" + zahl2 + ").");
+            // Wenn die erste Zahl größer ist als die zweite
+        } else if (zahl1 > zahl2) {
+            document.write("Die erste Zahl (" + zahl1 + ") ist größer als die zweite Zahl (" + zahl2 + ").");
 
-    // Wenn die zweite Zahl größer ist als die erste
-    } else if (zahl2 > zahl1) {
-      document.write("Die zweite Zahl (" + zahl2 + ") ist größer als die erste Zahl (" + zahl1 + ").");
+            // Wenn die zweite Zahl größer ist als die erste
+        } else if (zahl2 > zahl1) {
+            document.write("Die zweite Zahl (" + zahl2 + ") ist größer als die erste Zahl (" + zahl1 + ").");
 
-    // In allen anderen Fällen müssen beide Zahlen gleich sein
-    } else {
-      document.write("Beide Zahlen sind gleich (" + zahl1 + ").");
-    }
-  </script>
+            // In allen anderen Fällen müssen beide Zahlen gleich sein
+        } else {
+            document.write("Beide Zahlen sind gleich (" + zahl1 + ").");
+        }
+    </script>
 </body>
+
 </html>
