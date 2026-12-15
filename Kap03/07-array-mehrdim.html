@@ -112,6 +112,25 @@ const allSkills = users.flatMap (u=>u.skills);
 console.log("Alle Skills(flatMap:)" , allSkills)
 
 
+// 1. 2D-Array mit 2 Reihen à 3 Plätzen
+const seats = [
+  [1, 2, 3],   // Reihe 1
+  [4, 5, 6]    // Reihe 2
+];
+
+// 2. Reihe 2, Spalte 3 auf 99 setzen (Index: [1][2])
+seats[1][2] = 99;
+
+// 3. Summe aller Plätze
+let summe = 0;
+for (let r = 0; r < seats.length; r++) {
+  for (let c = 0; c < seats[r].length; c++) {
+    summe += seats[r][c];
+  }
+}
+
+console.log("Seats:", seats);
+console.log("Summe:", summe); // 1+2+3+4+5+99 = 114
     </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
