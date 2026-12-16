@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warteschlange</title>
+
+</head>
+<body>
+    <script>
+        const queue = ["Kunde1", "Kunde2", "Kunde3"];
+
+// 1. Neuer Kunde stellt sich hinten an
+queue.push("Kunde4");
+
+// 2. Erster Kunde wird bedient
+const bedient = queue.shift();
+
+// 3. Ausgabe
+console.log("Bedient:", bedient);                  // Kunde1
+console.log("Warteschlange:", queue);              // ["Kunde2", "Kunde3", "Kunde4"]
+console.log("Wartende Kunden:", queue.length);     // 3
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lagerbestand</title>
+</head>
+<body>
+    const stock = [12, 0, 5, 8, 0, 3];
+
+let leereLager = 0;
+let gesamt = 0;
+let hatMehrAlsZehn = false;
+
+for (let i = 0; i < stock.length; i++) {
+  if (stock[i] === 0) {
+    leereLager++;
+  }
+  gesamt += stock[i];
+  if (stock[i] > 10) {
+    hatMehrAlsZehn = true;
+  }
+}
+
+console.log("Leere Lager:", leereLager);                // 2
+console.log("Gesamtbestand:", gesamt);                  // 28
+console.log("Lager mit mehr als 10:", hatMehrAlsZehn);  // true
+</body>
+</html>
