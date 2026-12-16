@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funktionen</title>
+    <script>
+        function mittelwerte(zahl1, zahl2, zahl3) {
+            let summe = zahl1 + zahl2 + zahl3;
+            let ergebnis = summe / 3;
+            return ergebnis;
+        }
+
+    </script>
+</head>
+
+<body>
+    <script>
+        let a = Number(prompt("Bitte die erste Zahl eingeben:"));
+        let b = Number(prompt("Bitte die zweite Zahl eingeben:"));
+        let c = Number(prompt("Bitte die dritte Zahl eingeben:"));
+
+        let mw = mittelwerte(a, b, c);
+        document.write("Der Mittelwert von " + a + ", " + b + " und " + c + " ist ", mw);
+
+    </script>
+
+</body>
+
+</html>
