@@ -119,4 +119,164 @@
   <script src="../js/kurs-navigation.js"></script>
 </body>
 
+</html><!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destrukturierung</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/kurs-navigation.css">
+  <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Destrukturierung</h1>
+    </div>
+  </header>
+  <main class="wrapper">
+    <section class="content-box">
+      <h2>Hinweis</h2>
+      <p>
+        Öffne die Entwicklerwerkzeuge mit <strong>F12</strong> und wechsle in den Reiter
+        <strong>Konsole</strong>, um die Ausgabe zu sehen.
+      </p>
+    </section>
+    <script>
+    "use strict";
+
+    /*
+      Destrukturierung (Destructuring)
+      ================================
+      - Werte aus Arrays oder Objekten direkt in Variablen ziehen
+      - Spart Code und erhöht Lesbarkeit
+    */
+
+    // ---------------------------
+    // 1. Array-Destrukturierung
+    // ---------------------------
+    console.log("\n***** 1. Array-Destrukturierung *****");
+
+    const rgb = [255, 128, 64];
+
+    // klassisch
+    // const red = rgb[0];
+    // const green = rgb[1];
+    // const blue = rgb[2];
+
+    /* mit Destrukturierung */
+    const [red, green, blue] = rgb;
+    
+    console.log(red, green, blue);
+
+    // Mit Überspringen von Werten
+    const user = ["Anna", "Müller", 32];
+
+    const [firstName, , age] = user;
+
+    console.log(firstName, age);
+
+    // Mit Default-Werten
+    const coords = [10];
+
+    const [x = 0, y = 0] = coords;
+
+    console.log(x, y);
+
+    // ---------------------------
+    // 2. Objekt-Destrukturierung
+    // ---------------------------
+    console.log("\n***** 2. Objekt-Destrukturierung *****");
+
+    const product = {
+      id: 101,
+      title: "Kletterseil",
+      price: 129.99,
+      inStock: true
+    };
+
+    // klassisch
+    const title = product.title;
+    const price = product.price;
+
+    console.log(title, price);
+
+    // Destrukturiert
+    const { title: name, price: cost } = product;
+    console.log( name, cost);
+  
+    // Mit Default-Wert
+    const { title: t, discount = 0 } = product;
+    console.log(t, discount);
+    
+
+    // ---------------------------
+    // 3. Destrukturierung in Funktionsparametern
+    // ---------------------------
+    console.log("\n***** 3. Destrukturierung in Funktionsparametern *****");
+
+    function printProduct({ title, price, inStock }) {
+      console.log(`${title} -- ${price} € (${inStock ? "verfügbar" : "nicht verfügbar"})`);
+    }
+
+    printProduct(product);
+
+    // ---------------------------
+    // 4. Kombination: Array + Objekt
+    // ---------------------------
+    console.log("\n***** 4. Kombination: Array + Objekt *****");
+
+    // Nur den ersten User ziehen
+    
+    const users = [
+      { id: 1, name: "Anna", role: "admin" },
+      { id: 2, name: "Ben", role: "user" },
+    ];
+
+    // Nur den ersten User ziehen
+    const [{ name: adminName }] = users;
+
+    console.log("Admin:", adminName);
+
+
+    // ---------------------------
+    // 5. Typischer Praxisfall: Rückgabewerte
+    // ---------------------------
+    console.log("\n***** 5. Typischer Praxisfall: Rückgabewerte *****");
+
+    function getStats() {
+      return {
+        visits: 120,
+        sales: 7,
+        conversionRate: 0.058,
+      };
+    }
+
+    const { visits, conversionRate, sales } = getStats();
+
+    console.log(visits, sales, conversionRate);
+    
+
+    // ---------------------------
+    // Merksätze
+    // ---------------------------
+    // • Array: Reihenfolge ist entscheidend
+    // • Objekt: Name der Eigenschaft ist entscheidend
+    // • Default-Werte verhindern undefined
+    // • Besonders nützlich bei Funktionsparametern
+
+
+  </script>
+    <!--
+      ! Übungen
+      ? Kap04
+      ? Übungsaufgaben 1.7 u_function, 1.8 u_destrukturierung
+     -->
+  </main>
+  <script src="../js/kurs-navigation.js"></script>
+</body>
+
 </html>
