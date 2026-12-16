@@ -6,24 +6,35 @@
     <title>Lagerbestand</title>
 </head>
 <body>
-    const stock = [12, 0, 5, 8, 0, 3];
+    <h1>Lagerbestand</h1>
+    <div id="ausgabe"></div>
 
-let leereLager = 0;
-let gesamt = 0;
-let hatMehrAlsZehn = false;
+    <script>
+        function ausgabe(text) {
+            const p = document.createElement("p");
+            p.textContent = text;
+            document.getElementById("ausgabe").appendChild(p);
+        }
 
-for (let i = 0; i < stock.length; i++) {
-  if (stock[i] === 0) {
-    leereLager++;
-  }
-  gesamt += stock[i];
-  if (stock[i] > 10) {
-    hatMehrAlsZehn = true;
-  }
-}
+        const stock = [12, 0, 5, 8, 0, 3];
 
-console.log("Leere Lager:", leereLager);                // 2
-console.log("Gesamtbestand:", gesamt);                  // 28
-console.log("Lager mit mehr als 10:", hatMehrAlsZehn);  // true
+        let leereLager = 0;
+        let gesamt = 0;
+        let hatMehrAlsZehn = false;
+
+        for (let i = 0; i < stock.length; i++) {
+            if (stock[i] === 0) {
+                leereLager++;
+            }
+            gesamt += stock[i];
+            if (stock[i] > 10) {
+                hatMehrAlsZehn = true;
+            }
+        }
+
+        ausgabe("Leere Lager: " + leereLager);                  // 2
+        ausgabe("Gesamtbestand: " + gesamt);                    // 28
+        ausgabe("Lager mit mehr als 10: " + hatMehrAlsZehn);    // true
+    </script>
 </body>
 </html>

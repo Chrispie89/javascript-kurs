@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Warteschlange</title>
-
+  <meta charset="UTF-8">
+  <title>Übungen Arrays</title>
 </head>
 <body>
-    <script>
-        const queue = ["Kunde1", "Kunde2", "Kunde3"];
+  <h1>Übung 1: Warteschlange</h1>
+  <div id="ausgabe"></div>
 
-// 1. Neuer Kunde stellt sich hinten an
-queue.push("Kunde4");
+  <script>
+    function ausgabe(text) {
+      const p = document.createElement("p");
+      p.textContent = text;
+      document.getElementById("ausgabe").appendChild(p);
+    }
 
-// 2. Erster Kunde wird bedient
-const bedient = queue.shift();
+    const queue = ["Kunde1", "Kunde2", "Kunde3"];
+    queue.push("Kunde4");
+    const bedient = queue.shift();
 
-// 3. Ausgabe
-console.log("Bedient:", bedient);                  // Kunde1
-console.log("Warteschlange:", queue);              // ["Kunde2", "Kunde3", "Kunde4"]
-console.log("Wartende Kunden:", queue.length);     // 3
-    </script>
+    ausgabe("Bedient: " + bedient);
+    ausgabe("Warteschlange: " + queue.join(", "));
+    ausgabe("Wartende Kunden: " + queue.length);
+  </script>
 </body>
 </html>
