@@ -1,35 +1,45 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Destrukturierung</title>
-    
-    <script>
-    function summe_und_mittelwert(zahl1, zahl2, zahl3) {
-        let summe = zahl1 + zahl2 + zahl3;
-        let mittelwert = summe / 3;
-        return [summe, mittelwert];
-    }
-</script>
 
-    
+    <script>
+        function summe_und_mittelwert(zahl1, zahl2, zahl3) {
+            let summe = zahl1 + zahl2 + zahl3;
+            let mittelwert = summe / 3;
+            return [summe, mittelwert];
+        }
+    </script>
+    <style>
+        .summe {
+            background-color: rgb(21, 255, 0);
+        }
+
+        .mittelwert {
+            background-color: rgb(237, 184, 61);
+        }
+    </style>
+
 </head>
 
 <body>
     <script>
-      let a = Number(prompt("Bitte die erste Zahl eingeben:"));
-    let b = Number(prompt("Bitte die zweite Zahl eingeben:"));
-    let c = Number(prompt("Bitte die dritte Zahl eingeben:"));
+        let a = Number(prompt("Bitte die erste Zahl eingeben:"));
+        let b = Number(prompt("Bitte die zweite Zahl eingeben:"));
+        let c = Number(prompt("Bitte die dritte Zahl eingeben:"));
 
-    let [su, mw] = summe_und_mittelwert(a, b, c);
+        let [su, mw] = summe_und_mittelwert(a, b, c);
 
 
-        document.write("Sie Summe von " + a + ", " + b + " und " + c + " ist ", su, ".<br>");
-        document.write("Der Mittelwert von " + a + ", " + b + " und " + c + " ist ", mw,"." );
+        document.write("<p class='summe'>Die Summe von " + a + ", " + b + " und " + c + " ist " + su + "</p>");
+        document.write("<p class='mittelwert'>Der Mittelwert von " + a + ", " + b + " und " + c + " ist " + mw + "</p>");
 
-      
+
 
     </script>
 </body>
+
 </html>

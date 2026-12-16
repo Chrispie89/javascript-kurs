@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Übung 2</title>
+
+    <script>
+        // ...texte sammelt beliebig viele Parameter in einem Array
+        function absatzAusgabe(...texte) {
+            for (let i = 0; i < texte.length; i++) {
+                document.write("<p>" + texte[i] + "</p>");
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <script>
+        absatzAusgabe("Das ist der erste Absatz.", "Das ist der zweite.", "Und hier der dritte.");
+    </script>
+
+</body>
+
+</html>

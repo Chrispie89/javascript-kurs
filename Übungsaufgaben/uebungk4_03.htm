@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Übung 3</title>
+
+    <script>
+        // Globale Variablen: außerhalb jeder Funktion, überall sichtbar
+        let BenutzerAnzahl = 25;
+        let Versionsnummer = "1.4";
+
+        function variablenAusgeben() {
+            // Lokale Variablen: nur innerhalb dieser Funktion sichtbar
+            let Kundennummer = 4711;
+            let Kundenname = "Müller";
+
+            document.write("<p>Benutzeranzahl (global): " + BenutzerAnzahl + "</p>");
+            document.write("<p>Versionsnummer (global): " + Versionsnummer + "</p>");
+            document.write("<p>Kundennummer (lokal): " + Kundennummer + "</p>");
+            document.write("<p>Kundenname (lokal): " + Kundenname + "</p>");
+        }
+    </script>
+</head>
+
+<body>
+
+    <script>
+        variablenAusgeben();
+    </script>
+
+</body>
+
+</html>
