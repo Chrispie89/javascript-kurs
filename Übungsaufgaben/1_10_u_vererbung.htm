@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vererbung</title>
+<script src="../Kap05/js/rechteck.js"></script>
+<script src="../Kap05/js/rechteck_gefüllt.js"></script>
+</head>
+<body>
+    <script>
+const rEins = new RechteckGefuellt (50,10,100,200,"Rot", "Schwarz", 3);
+document.write(rEins+ "<br>");
+rEins.verschieben(20,80);
+rEins.skalieren(1.5);
+rEins.fuellungFaerben("Gelb");
+rEins.rahmenFaerben("Blau");
+rEins.rahmenSkalieren(2);
+document.write(rEins+ "<br>");
+    </script>
+</body>
+</html>

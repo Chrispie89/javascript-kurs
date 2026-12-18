@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üebung-Klasse</title>
+    <script>
+        class Rechteck {
+            constructor(x, y, breite, hoehe) {
+                this.x = x;
+                this.y = y;
+                this.breite = breite;
+                this.hoehe = hoehe;
+            }
+            verbreitern(wert) { this.breite += wert; }
+
+            erhoehen(wert) {
+                this.hoehe += wert;
+            }
+            skalieren(faktor) {
+                this.breite *= faktor;
+                this.hoehe *= faktor;
+            }
+            verschieben(dx, dy) {
+                this.x += dx;
+                this.y += dy;
+            }
+            toString() {
+                return `Ort: ${this.x}/${this.y}, Größe: ${this.breite}/${this.hoehe}`;
+            }
+
+        }
+    </script>
+</head>
+
+<body>
+    <script>
+        const rEins = new Rechteck(50, 10, 100, 200);
+        document.write(rEins + "<br>");
+        rEins.verbreitern(50);
+        document.write(rEins + "<br>");
+        rEins.erhoehen(20);
+        document.write(rEins + "<br>");
+        rEins.skalieren(1.5);
+        document.write(rEins + "<br>")
+        rEins.verschieben(20, 80);
+        document.write(rEins + "<br>");
+
+    </script>
+
+</body>
+
+</html>

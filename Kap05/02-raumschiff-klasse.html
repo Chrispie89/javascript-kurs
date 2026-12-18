@@ -16,13 +16,77 @@
     </div>
   </header>
   <main class="wrapper">
-    <p>
+  
       <script>
 
-    
-    
-  </script>
-    </p>
+    class Raumschiff {
+      //v Konstruktor-Methode liefert Initialwerte für bestimmte Eigenschaften
+      constructor(name,modell,kapitaen) {
+        this.name= name;
+        this.modell= modell;
+        this.entfernung= 0;
+        this.kapitaen = kapitaen;
+      }
+      entfernen(lichtjahre ) {
+        this.entfernung += lichtjahre;
+        return `${this.name} => aktuelle Reise: ${lichtjahre} Lichtjahre -> Entfernung: ${this.entfernung} Lichtjahre <br>`
+      }
+      zurueck(lichtjahre) {
+        const rest = this.entfernung - lichtjahre;
+        this.entfernung=Math.max(rest, 0);
+
+        if (rest > 0) {
+            return `${this.name} kommt zurück zur Erde: nur noch ${rest} Lichtjahre;<br>`;
+          } else if (rest === 0) {
+            return `Willkommen zu Hause auf der Erde, ${this.name}!<br>`;
+          }
+          return `<br>${this.name} ist bereits auf der Erde gelandet!<br>`;
+        }
+      }
+
+      class Person {
+        constructor(name, vorname, lebensform) {
+          this.name = name;
+          this.vorname = vorname;
+          this.lebensform = lebensform;
+        }
+      }
+
+      // Geändert: Leerzeichen vor "Janeway" entfernt
+      const k1 = new Person("Janeway", "Kathryn", "Mensch");
+      const k2 = new Person("Janeway", "Kathryn", "Mensch");
+      // Geändert: Schreibweise "U.S.S." und "Voyager" korrigiert
+      const enterprise = new Raumschiff("U.S.S. Enterprise", "NCC-1701", k1);
+      const voyager = new Raumschiff("U.S.S. Voyager", "NCC-74656", k2);
+
+      // Neu: Übung 1.1 (ersetzt die bisherigen Ausgaben)
+      document.write("<h3>Und es bewegt sich doch</h3>");
+      document.write("Das Raumschiff ist von der Erde gestartet:<br>");
+      document.write(enterprise.entfernen(50));
+      document.write(enterprise.entfernen(100));
+      document.write(enterprise.zurueck(50));
+      document.write(enterprise.zurueck(100));
+      document.write(enterprise.zurueck(50));
+
+      // Neu: Übung 1.2 - alle Eigenschaften mit for-in ausgeben
+      document.write("<h3>Eigenschaften der Voyager</h3>");
+      for (const eigenschaft in voyager) {
+        if (eigenschaft === "kapitaen") {
+          // kapitaen ist ein Objekt, deshalb Vor- und Nachname einzeln ausgeben
+          document.write(`kapitaen: ${voyager.kapitaen.vorname} ${voyager.kapitaen.name}<br>`);
+        } else {
+          document.write(`${eigenschaft}: ${voyager[eigenschaft]}<br>`);
+        }
+      }
+
+      // Neu: Übung 2 - Voyager legt 10-mal 20 Lichtjahre zurück
+      document.write("<h3>10-mal 20 Lichtjahre</h3>");
+      for (let i = 0; i < 10; i++) {
+        document.write(voyager.entfernen(20));
+      }
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
+
+</html>
